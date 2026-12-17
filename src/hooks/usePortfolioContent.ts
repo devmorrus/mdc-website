@@ -11,7 +11,7 @@ interface UsePortfolioContentResult {
 }
 
 export function usePortfolioContent(): UsePortfolioContentResult {
-  const isApiMode = import.meta.env.VITE_PORTFOLIO_CONTENT_MODE === 'api'
+  const isApiMode = import.meta.env.VITE_PORTFOLIO_CONTENT_MODE !== 'static'
   const service = useMemo(() => createPortfolioContentService(), [])
   const [data, setData] = useState<PortfolioContent | null>(isApiMode ? null : PORTFOLIO_STATIC_CONTENT)
   const [isLoading, setIsLoading] = useState(isApiMode)
@@ -32,9 +32,10 @@ export function usePortfolioContent(): UsePortfolioContentResult {
           setData(content)
           setError(null)
         }
-      } catch (err) {
+      } catch {
         if (isMounted) {
-          setError(err instanceof Error ? err.message : 'Failed to load portfolio content.')
+          setData(PORTFOLIO_STATIC_CONTENT)
+          setError(null)
         }
       } finally {
         if (isMounted) {

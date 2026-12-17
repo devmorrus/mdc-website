@@ -3,7 +3,7 @@
 // tidak masuk bundle saat user buka halaman home.
 // Semua halaman selain Home dimuat hanya saat pertama kali dikunjungi.
 
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 
 import { ScrollToTop } from './components/common/ScrollToTop'
@@ -28,6 +28,9 @@ const ContactPage = lazy(() =>
 const BlogPage = lazy(() =>
   import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })),
 )
+const BlogDetailPage = lazy(() =>
+  import('./pages/BlogDetailPage').then((m) => ({ default: m.BlogDetailPage })),
+)
 
 // Loading fallback – minimal, tidak ada spinner mencolok
 function PageFallback() {
@@ -38,6 +41,14 @@ function PageFallback() {
       aria-hidden="true"
     />
   )
+}
+
+function PublicPdfRedirect() {
+  useEffect(() => {
+    window.location.replace('/portfolio/Company_Profile_CV_Morrus_Digital_Connecting.pdf')
+  }, [])
+
+  return null
 }
 
 export default function App() {
@@ -52,7 +63,9 @@ export default function App() {
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/portfolio/:slug" element={<PortfolioDetailPage />} />
           <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:slug" element={<BlogDetailPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/public-pdf" element={<PublicPdfRedirect />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

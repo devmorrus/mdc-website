@@ -2,11 +2,11 @@ import type { ContactContent } from '../types/contact'
 
 export const CONTACT_STATIC_CONTENT: ContactContent = {
   navItems: [
-    { id: 'about', label: 'Tentang', href: '/#about' },
-    { id: 'services', label: 'Layanan', href: '/#services' },
-    { id: 'portfolio', label: 'Portofolio', href: '/#portfolio' },
-    { id: 'blog', label: 'Blog', href: '/#blog' },
-    { id: 'contact', label: 'Kontak', href: '/#contact' },
+    { id: 'about', label: 'Tentang', href: '/about' },
+    { id: 'services', label: 'Layanan', href: '/services' },
+    { id: 'portfolio', label: 'Portofolio', href: '/portfolio' },
+    { id: 'blog', label: 'Blog', href: '/blog' },
+    { id: 'contact', label: 'Kontak', href: '/contact' },
   ],
   headerCtaLabel: 'Konsultasi Sekarang',
   headerCtaHref:
@@ -15,11 +15,11 @@ export const CONTACT_STATIC_CONTENT: ContactContent = {
     companyName: 'Morrus Digital Connecting',
     shortDescription: 'Partner digital untuk website, aplikasi, dan sistem bisnis yang modern serta scalable.',
     quickLinks: [
-      { label: 'Tentang', href: '/#about' },
-      { label: 'Layanan', href: '/#services' },
-      { label: 'Portofolio', href: '/#portfolio' },
-      { label: 'Blog', href: '/#blog' },
-      { label: 'Kontak', href: '/#contact' },
+      { label: 'Tentang', href: '/about' },
+      { label: 'Layanan', href: '/services' },
+      { label: 'Portofolio', href: '/portfolio' },
+      { label: 'Blog', href: '/blog' },
+      { label: 'Kontak', href: '/contact' },
     ],
     address: 'Jl. Klakahrejo No.6-7, Kandangan, Benowo, Surabaya, Jawa Timur, 60198 - Indonesia',
     addressHref: 'https://maps.app.goo.gl/9A12Kf1KXUjDPBmR8',
@@ -42,7 +42,7 @@ export const CONTACT_STATIC_CONTENT: ContactContent = {
       { label: 'Email', value: 'satya@morrusdigitalconnecting.com', href: 'mailto:satya@morrusdigitalconnecting.com' },
       { label: 'Telepon', value: '+62 812 3456 7890', href: 'tel:+6281234567890' },
       { label: 'Jam Operasional', value: 'Senin - Jumat, 09.00 - 18.00 WIB' },
-      { label: 'Lokasi', value: 'Gresik, Jawa Timur, Indonesia' },
+      { label: 'Lokasi', value: 'Jl. Klakahrejo No.6-7, Kandangan, Benowo, Surabaya, Jawa Timur, 60198 - Indonesia' },
     ],
     whatsappNumber: '6281229999752',
     whatsappMessage: 'Halo Morrus Digital Connecting, saya ingin konsultasi kebutuhan website dan layanan digital.',
