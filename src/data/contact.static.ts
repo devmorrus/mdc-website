@@ -24,7 +24,7 @@ export const CONTACT_STATIC_CONTENT: ContactContent = {
     address: 'Jl. Klakahrejo No.6-7, Kandangan, Benowo, Surabaya, Jawa Timur, 60198 - Indonesia',
     addressHref: 'https://maps.app.goo.gl/9A12Kf1KXUjDPBmR8',
     fax: '+6231 742 5366',
-    email: 'morrusdigitalconnecting@gmail.com',
+    email: 'satya@morrusdigitalconnecting.com',
     whatsapp: '+62812 2999 9752',
     mapEmbedUrl:
       'https://www.google.com/maps?q=Jl.%20Klakahrejo%20No.6-7%2C%20Kandangan%2C%20Benowo%2C%20Surabaya%2C%20Jawa%20Timur%2060198&z=15&output=embed',
@@ -39,7 +39,7 @@ export const CONTACT_STATIC_CONTENT: ContactContent = {
     title: 'Informasi Kontak Utama',
     description: 'Kami siap merespon inquiry Anda secara profesional pada jam kerja.',
     items: [
-      { label: 'Email', value: 'hello@morrusdigital.com', href: 'mailto:hello@morrusdigital.com' },
+      { label: 'Email', value: 'satya@morrusdigitalconnecting.com', href: 'mailto:satya@morrusdigitalconnecting.com' },
       { label: 'Telepon', value: '+62 812 3456 7890', href: 'tel:+6281234567890' },
       { label: 'Jam Operasional', value: 'Senin - Jumat, 09.00 - 18.00 WIB' },
       { label: 'Lokasi', value: 'Gresik, Jawa Timur, Indonesia' },

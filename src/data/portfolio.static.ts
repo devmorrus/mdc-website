@@ -36,7 +36,7 @@ export const PORTFOLIO_STATIC_CONTENT: PortfolioContent = {
     address: 'Jl. Klakahrejo No.6-7, Kandangan, Benowo, Surabaya, Jawa Timur, 60198 - Indonesia',
     addressHref: 'https://maps.app.goo.gl/9A12Kf1KXUjDPBmR8',
     fax: '+6231 742 5366',
-    email: 'morrusdigitalconnecting@gmail.com',
+    email: 'satya@morrusdigitalconnecting.com',
     whatsapp: '+62812 2999 9752',
     mapEmbedUrl:
       'https://www.google.com/maps?q=Jl.%20Klakahrejo%20No.6-7%2C%20Kandangan%2C%20Benowo%2C%20Surabaya%2C%20Jawa%20Timur%2060198&z=15&output=embed',

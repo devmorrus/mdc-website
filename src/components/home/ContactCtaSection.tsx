@@ -1,3 +1,4 @@
+import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useGsapReveal } from '../../hooks/useGsapReveal'
 import type { ContactCtaContent } from '../../types/home'
@@ -13,9 +14,110 @@ function isExternalHref(href: string) {
   return href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:') || href.startsWith('tel:')
 }
 
+function PdfModal({ isOpen, onClose, pdfUrl }: { isOpen: boolean; onClose: () => void; pdfUrl: string }) {
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(isOpen))
+    return () => cancelAnimationFrame(frame)
+  }, [isOpen])
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = ''
+    }
+  }, [isOpen, onClose])
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handlePointerDown = (e: MouseEvent) => {
+      if (overlayRef.current && e.target === overlayRef.current) {
+        onClose()
+      }
+    }
+
+    document.addEventListener('mousedown', handlePointerDown)
+    return () => document.removeEventListener('mousedown', handlePointerDown)
+  }, [isOpen, onClose])
+
+  const handlePreview = () => {
+    window.open(pdfUrl, '_blank', 'noopener,noreferrer')
+    onClose()
+  }
+
+  const handleDownload = () => {
+    const anchor = document.createElement('a')
+    anchor.href = pdfUrl
+    anchor.download = 'Compro_Morrus.pdf'
+    document.body.appendChild(anchor)
+    anchor.click()
+    document.body.removeChild(anchor)
+    onClose()
+  }
+
+  if (!isOpen) return null
+
+  return (
+    <div
+      ref={overlayRef}
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity duration-300 ease-out ${mounted ? 'opacity-100' : 'opacity-0'}`}
+    >
+      <div
+        className={`mx-4 w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl transition-all duration-300 ease-out ${mounted ? 'scale-100 translate-y-0 opacity-100' : 'scale-95 translate-y-4 opacity-0'}`}
+      >
+        <h3 className="text-center text-lg font-bold text-[#0b1f57]">PDF Company Profile</h3>
+        <p className="mt-2 text-center text-sm text-slate-500">Pilih tindakan yang ingin Anda lakukan</p>
+        <div className="mt-6 flex flex-col gap-3">
+          <button
+            type="button"
+            onClick={handlePreview}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0b1f57] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#123a93]"
+          >
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+            </svg>
+            Preview
+          </button>
+          <button
+            type="button"
+            onClick={handleDownload}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#0b1f57]/20 bg-white px-6 py-3 text-sm font-semibold text-[#0b1f57] transition hover:bg-slate-50"
+          >
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            Download
+          </button>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="mt-4 inline-flex w-full items-center justify-center rounded-full px-6 py-2.5 text-sm text-slate-400 transition hover:text-slate-600"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export function ContactCtaSection({ content, primaryCtaHref }: ContactCtaSectionProps) {
   const sectionRef = useGsapReveal<HTMLElement>()
   const resolvedPrimaryCtaHref = primaryCtaHref ?? content.primaryCtaHref
+  const [isPdfModalOpen, setIsPdfModalOpen] = useState(false)
 
   return (
     <section
@@ -63,13 +165,13 @@ export function ContactCtaSection({ content, primaryCtaHref }: ContactCtaSection
                     {content.primaryCtaLabel}
                   </Link>
                 )}
-                <a
-                  href={konsepImplementasiPdf}
-                  download="Compro_Morrus.pdf"
-                  className="inline-flex w-full items-center justify-center rounded-full border border-white/18 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/16 sm:w-auto"
+                <button
+                  type="button"
+                  onClick={() => setIsPdfModalOpen(true)}
+                  className="inline-flex w-full cursor-pointer items-center justify-center rounded-full border border-white/18 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/16 sm:w-auto"
                 >
                   Download PDF
-                </a>
+                </button>
               </div>
             </div>
 
@@ -81,6 +183,12 @@ export function ContactCtaSection({ content, primaryCtaHref }: ContactCtaSection
           </div>
         </div>
       </div>
+
+      <PdfModal
+        isOpen={isPdfModalOpen}
+        onClose={() => setIsPdfModalOpen(false)}
+        pdfUrl={konsepImplementasiPdf}
+      />
     </section>
   )
 }
