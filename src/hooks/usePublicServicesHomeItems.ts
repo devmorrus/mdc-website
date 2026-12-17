@@ -10,13 +10,18 @@ interface UsePublicServicesHomeItemsResult {
 }
 
 export function usePublicServicesHomeItems(initialItems: ServiceItem[]): UsePublicServicesHomeItemsResult {
+  const isApiMode = import.meta.env.VITE_SERVICES_CONTENT_MODE === 'api'
   const [data, setData] = useState<ServiceItem[]>(initialItems)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(isApiMode)
   const [error, setError] = useState<string | null>(null)
 
   const fallbackItems = useMemo(() => initialItems, [initialItems])
 
   useEffect(() => {
+    if (!isApiMode) {
+      return
+    }
+
     let isMounted = true
 
     async function loadServices() {
@@ -44,7 +49,7 @@ export function usePublicServicesHomeItems(initialItems: ServiceItem[]): UsePubl
     return () => {
       isMounted = false
     }
-  }, [fallbackItems])
+  }, [fallbackItems, isApiMode])
 
   return { data, isLoading, error }
 }

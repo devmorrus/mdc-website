@@ -10,12 +10,17 @@ interface UseTestimonialsContentResult {
 }
 
 export function useTestimonialsContent(): UseTestimonialsContentResult {
+  const isApiMode = import.meta.env.VITE_TESTIMONIAL_CONTENT_MODE === 'api'
   const service = useMemo(() => createTestimonialContentService(), [])
   const [data, setData] = useState<PublicTestimonialItem[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(isApiMode)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
+    if (!isApiMode) {
+      return
+    }
+
     let isMounted = true
 
     async function loadTestimonials() {
@@ -42,7 +47,7 @@ export function useTestimonialsContent(): UseTestimonialsContentResult {
     return () => {
       isMounted = false
     }
-  }, [service])
+  }, [isApiMode, service])
 
   return { data, isLoading, error }
 }

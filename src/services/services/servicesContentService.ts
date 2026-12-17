@@ -83,9 +83,9 @@ export class ApiServicesContentService implements ServicesContentService {
 export function createServicesContentService(): ServicesContentService {
   const mode = import.meta.env.VITE_SERVICES_CONTENT_MODE
 
-  if (mode === 'static') {
-    return new StaticServicesContentService()
+  if (mode === 'api') {
+    return new ApiServicesContentService()
   }
 
-  return new ApiServicesContentService()
+  return new StaticServicesContentService()
 }

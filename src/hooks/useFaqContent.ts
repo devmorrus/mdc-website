@@ -10,12 +10,17 @@ interface UseFaqContentResult {
 }
 
 export function useFaqContent(): UseFaqContentResult {
+  const isApiMode = import.meta.env.VITE_FAQ_CONTENT_MODE === 'api'
   const service = useMemo(() => createFaqContentService(), [])
   const [data, setData] = useState<PublicFaqItem[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(isApiMode)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
+    if (!isApiMode) {
+      return
+    }
+
     let isMounted = true
 
     async function loadFaqItems() {
@@ -42,7 +47,7 @@ export function useFaqContent(): UseFaqContentResult {
     return () => {
       isMounted = false
     }
-  }, [service])
+  }, [isApiMode, service])
 
   return { data, isLoading, error }
 }

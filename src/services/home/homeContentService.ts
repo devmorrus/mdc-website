@@ -92,9 +92,9 @@ export class ApiHomeContentService implements HomeContentService {
 export function createHomeContentService(): HomeContentService {
   const mode = import.meta.env.VITE_HOME_CONTENT_MODE
 
-  if (mode === 'static') {
-    return new StaticHomeContentService()
+  if (mode === 'api') {
+    return new ApiHomeContentService()
   }
 
-  return new ApiHomeContentService()
+  return new StaticHomeContentService()
 }

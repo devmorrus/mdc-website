@@ -33,9 +33,9 @@ export class ApiPortfolioContentService implements PortfolioContentService {
 export function createPortfolioContentService(): PortfolioContentService {
   const mode = import.meta.env.VITE_PORTFOLIO_CONTENT_MODE
 
-  if (mode === 'static') {
-    return new StaticPortfolioContentService()
+  if (mode === 'api') {
+    return new ApiPortfolioContentService()
   }
 
-  return new ApiPortfolioContentService()
+  return new StaticPortfolioContentService()
 }

@@ -40,7 +40,7 @@ export const CONTACT_STATIC_CONTENT: ContactContent = {
     description: 'Kami siap merespon inquiry Anda secara profesional pada jam kerja.',
     items: [
       { label: 'Email', value: 'satya@morrusdigitalconnecting.com', href: 'mailto:satya@morrusdigitalconnecting.com' },
-      { label: 'Telepon', value: '+62 812 3456 7890', href: 'tel:+6281234567890' },
+      { label: 'Telepon', value: '+62 812 2999 9752', href: 'tel:+6281229999752' },
       { label: 'Jam Operasional', value: 'Senin - Jumat, 09.00 - 18.00 WIB' },
       { label: 'Lokasi', value: 'Jl. Klakahrejo No.6-7, Kandangan, Benowo, Surabaya, Jawa Timur, 60198 - Indonesia' },
     ],

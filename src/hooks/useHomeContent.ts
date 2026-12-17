@@ -11,7 +11,7 @@ interface UseHomeContentResult {
 }
 
 export function useHomeContent(): UseHomeContentResult {
-  const isApiMode = import.meta.env.VITE_HOME_CONTENT_MODE !== 'static'
+  const isApiMode = import.meta.env.VITE_HOME_CONTENT_MODE === 'api'
   const service = useMemo(() => createHomeContentService(), [])
   const [data, setData] = useState<HomeContent | null>(isApiMode ? null : HOME_STATIC_CONTENT)
   const [isLoading, setIsLoading] = useState(isApiMode)
